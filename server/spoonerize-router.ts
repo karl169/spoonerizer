@@ -501,7 +501,7 @@ router.get("/spoonerize/plans", (_req, res): void => {
       interval: "year",
       generationsPerDay: -1,
       stripePriceId: process.env["SPOONERIZER_STRIPE_PRICE_PRO_YEARLY"] ?? null,
-      features: ["Everything in Wordsmith", "Save 28%", "Early access to new modes", "Export history as CSV"],
+      features: ["Everything in Wordsmith", "Save 37%", "Early access to new modes", "Export history as CSV"],
     },
   ]);
 });
