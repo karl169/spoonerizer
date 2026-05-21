@@ -488,7 +488,7 @@ router.get("/spoonerize/plans", (_req, res): void => {
     {
       id: "pro_monthly",
       name: "Wordsmith",
-      price: 799,
+      price: 399,
       interval: "month",
       generationsPerDay: -1,
       stripePriceId: process.env["SPOONERIZER_STRIPE_PRICE_PRO_MONTHLY"] ?? null,
@@ -497,7 +497,7 @@ router.get("/spoonerize/plans", (_req, res): void => {
     {
       id: "pro_yearly",
       name: "Wordsmith Annual",
-      price: 6900,
+      price: 2995,
       interval: "year",
       generationsPerDay: -1,
       stripePriceId: process.env["SPOONERIZER_STRIPE_PRICE_PRO_YEARLY"] ?? null,
