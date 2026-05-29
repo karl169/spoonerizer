@@ -547,21 +547,6 @@ router.post("/spoonerize/billing/portal", async (req, res): Promise<void> => {
   }
 });
 
-const ORCHESTRATOR_KEY = process.env["ORCHESTRATOR_KEY"];
-if (!ORCHESTRATOR_KEY) {
-  console.error("[spoonerizer] ORCHESTRATOR_KEY env var not configured — receiver will reject all requests");
-}
-
-router.post("/spoonerize/orchestrator/command", async (req, res): Promise<void> => {
-  if (req.headers["x-orchestrator-key"] !== ORCHESTRATOR_KEY) {
-    res.status(401).json({ error: "Unauthorized" }); return;
-  }
-  const { command, payload } = req.body as { command: string; payload: Record<string, unknown> };
-  req.log.info({ command, payload }, "Orchestrator command received");
-  if (command === "status") { res.json({ status: "online", product: "spoonerizer", version: "3.0.0" }); return; }
-  res.json({ received: true, command, status: "acknowledged" });
-});
-
 // ─── Stripe webhook ────────────────────────────────────────────────────────────
 // CRITICAL: this route must receive a RAW Buffer body (not parsed JSON) for
 // signature verification. The raw-body parser is mounted in app.ts BEFORE
