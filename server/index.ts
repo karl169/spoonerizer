@@ -6,7 +6,6 @@ import express, { type Express, type Request, type Response, type NextFunction }
   import { fileURLToPath } from "node:url";
 
   import spoonerizeRouter from "./spoonerize-router.ts";
-  import orchestratorReceiver from "./orchestrator-receiver.ts";
 
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const ROOT = path.resolve(__dirname, "..");
@@ -35,7 +34,6 @@ import express, { type Express, type Request, type Response, type NextFunction }
     });
 
     app.use("/api", spoonerizeRouter);
-    app.use("/api", orchestratorReceiver);
 
     if (NODE_ENV === "development") {
       const { createServer: createViteServer } = await import("vite");
